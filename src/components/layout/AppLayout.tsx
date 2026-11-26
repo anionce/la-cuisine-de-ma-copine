@@ -1,0 +1,64 @@
+import { Link, NavLink, Outlet } from "react-router-dom"
+import { BookHeart, Lightbulb, ShoppingBasket, type LucideIcon } from "lucide-react"
+import { Bird } from "@/components/decor/Bird"
+import { InviteMenu } from "@/components/layout/InviteMenu"
+import { useKitchen } from "@/hooks/useKitchen"
+import { useKitchenStore } from "@/store/useKitchenStore"
+
+type Section = { to: string; label: string; icon: LucideIcon }
+
+const SECTIONS: Section[] = [
+  { to: "/", label: "Receptes", icon: BookHeart },
+  { to: "/idees", label: "Idees", icon: Lightbulb },
+  { to: "/compra", label: "Compra", icon: ShoppingBasket },
+]
+
+const navLinkClass = ({ isActive }: { isActive: boolean }) =>
+  `flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-2 text-xs font-bold transition ${
+    isActive ? "bg-cream text-granate" : "text-muted hover:text-granate"
+  }`
+
+export const AppLayout = () => {
+  const error = useKitchenStore((state) => state.error)
+  const { canEdit } = useKitchen()
+
+  return (
+    <div className="mx-auto min-h-dvh max-w-2xl pb-28">
+      <header className="flex items-center justify-between px-4 pb-2 pt-5">
+        <Link to="/" className="flex items-center gap-2">
+          <Bird className="w-10" />
+          <span className="font-display text-xl leading-tight text-granate">
+            La cuisine <span className="text-muted">de ma copine</span>
+          </span>
+        </Link>
+        <InviteMenu />
+      </header>
+      {!canEdit && (
+        <p className="mx-4 mb-2 rounded-2xl bg-paper px-4 py-2 text-center text-sm font-semibold text-sage">
+          Mode lectura: estàs mirant aquesta cuina com a administradora
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="mx-4 rounded-2xl bg-paper px-4 py-2 text-sm text-granate">
+          {error}
+        </p>
+      )}
+      <main className="px-4 pt-2">
+        <Outlet />
+      </main>
+      <nav
+        aria-label="Seccions"
+        className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 px-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2 backdrop-blur"
+      >
+        <div className="mx-auto flex max-w-2xl gap-2">
+          {SECTIONS.map(({ to, label, icon: Icon }) => (
+            <NavLink key={to} to={to} end={to === "/"} className={navLinkClass}>
+              <Icon className="size-5" aria-hidden="true" />
+              {label}
+            </NavLink>
+          ))}
+        </div>
+      </nav>
+    </div>
+  )
+}

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
+  --color-cream: #faf5ec;
+  --color-paper: #fffdf8;
+  --color-ink: #3b2a2a;
+  --color-muted: #806d68;
+  --color-line: #eadfce;
+  --color-granate: #7a1f2e;
+  --color-granate-dark: #5c1622;
+  --color-sage: #8c9c7c;
+  --color-mustard: #d8a446;
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-granate;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-granate px-4 py-2 text-sm font-bold text-paper transition hover:bg-granate-dark disabled:bg-line disabled:text-muted;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-paper px-4 py-2 text-sm font-semibold text-ink transition hover:border-granate hover:text-granate disabled:opacity-50;
+  }
+
+  .btn-icon {
+    @apply inline-flex size-9 items-center justify-center rounded-full text-muted transition hover:bg-line hover:text-granate;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-line bg-paper px-4 py-2.5 text-ink outline-none transition placeholder:text-muted/70 focus:border-granate;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-bold text-ink;
+  }
+
+  .card {
+    @apply rounded-3xl border border-line bg-paper shadow-[0_2px_0_var(--color-line)];
+  }
+
+  .chip {
+    @apply rounded-full border border-line bg-paper px-3 py-1.5 text-sm font-semibold text-ink transition hover:border-granate aria-pressed:border-granate aria-pressed:bg-granate aria-pressed:text-paper;
+  }
+}
