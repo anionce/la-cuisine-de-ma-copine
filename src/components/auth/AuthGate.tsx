@@ -11,6 +11,7 @@ import type { KitchenContextValue } from "@/hooks/useKitchen"
 import { useUserKitchen } from "@/hooks/useUserKitchen"
 import { firestore } from "@/lib/firebase"
 import { createFirestoreRepository } from "@/lib/firestoreRepository"
+import { resolveKitchenView } from "@/lib/kitchenView"
 import { createLocalRepository } from "@/lib/localRepository"
 import { readRememberedKitchen, rememberKitchen } from "@/lib/rememberedKitchen"
 
@@ -43,30 +44,36 @@ type UserKitchenProps = Props & {
 
 const UserKitchen = ({ db, user, signOut, children }: UserKitchenProps) => {
   const { kitchenId, isAdmin, loading, error, create, join } = useUserKitchen(db, user.uid)
-  const [adminKitchenId, setAdminKitchenId] = useState(readRememberedKitchen)
-  const viewedKitchenId = kitchenId ?? (isAdmin ? adminKitchenId : null)
+  const [adminChoice, setAdminChoice] = useState(readRememberedKitchen)
+  const [picking, setPicking] = useState(false)
+  const view = resolveKitchenView({ ownKitchenId: kitchenId, isAdmin, adminChoice, picking })
+  const viewedKitchenId = view.kind === "kitchen" ? view.kitchenId : null
+  const canEdit = view.kind === "kitchen" && view.canEdit
 
-  const pickAdminKitchen = useCallback((id: string | null) => {
-    rememberKitchen(id)
-    setAdminKitchenId(id)
-  }, [])
+  const pickKitchen = useCallback((id: string) => {
+    const choice = id === kitchenId ? null : id
+    rememberKitchen(choice)
+    setAdminChoice(choice)
+    setPicking(false)
+  }, [kitchenId])
 
   const kitchen = useMemo<KitchenContextValue | null>(() => {
     if (!viewedKitchenId) return null
-    const isMember = kitchenId !== null
     return {
       repository: createFirestoreRepository(db, viewedKitchenId),
       authorName: firstName(user),
       inviteCode: viewedKitchenId,
       signOut,
-      canEdit: isMember,
-      switchKitchen: isMember ? null : () => pickAdminKitchen(null),
+      canEdit,
+      switchKitchen: isAdmin ? () => setPicking(true) : null,
     }
-  }, [db, viewedKitchenId, kitchenId, user, signOut, pickAdminKitchen])
+  }, [db, viewedKitchenId, canEdit, isAdmin, user, signOut])
 
   if (kitchen) return <KitchenProvider value={kitchen}>{children}</KitchenProvider>
   if (loading && !error) return <Loading />
-  if (isAdmin) return <AdminKitchenPicker db={db} onPick={pickAdminKitchen} onSignOut={signOut} />
+  if (view.kind === "picker") {
+    return <AdminKitchenPicker db={db} ownKitchenId={kitchenId} onPick={pickKitchen} onSignOut={signOut} />
+  }
   return <KitchenSetup busy={loading} error={error} onCreate={create} onJoin={join} onSignOut={signOut} />
 }
 

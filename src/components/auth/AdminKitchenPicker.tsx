@@ -5,13 +5,14 @@ import { listKitchens, type KitchenSummary } from "@/lib/kitchen"
 
 type Props = {
   db: Firestore
+  ownKitchenId: string | null
   onPick: (kitchenId: string) => void
   onSignOut: () => void
 }
 
 const dateFormat = new Intl.DateTimeFormat("ca", { dateStyle: "medium" })
 
-export const AdminKitchenPicker = ({ db, onPick, onSignOut }: Props) => {
+export const AdminKitchenPicker = ({ db, ownKitchenId, onPick, onSignOut }: Props) => {
   const [kitchens, setKitchens] = useState<KitchenSummary[] | null>(null)
   const [failed, setFailed] = useState(false)
 
@@ -29,7 +30,7 @@ export const AdminKitchenPicker = ({ db, onPick, onSignOut }: Props) => {
     <FullScreenMessage>
       <div className="space-y-2">
         <h1 className="text-2xl">Mode administradora</h1>
-        <p className="text-muted">Tria quina cuina vols mirar. Només podràs veure-la, no canviar res.</p>
+        <p className="text-muted">Tria quina cuina vols mirar. Les dels altres només les podràs veure, no canviar res.</p>
       </div>
       {failed && <p role="alert" className="text-sm text-granate">No s'han pogut carregar les cuines.</p>}
       {!kitchens && !failed && <p className="text-muted">Carregant cuines…</p>}
@@ -39,7 +40,9 @@ export const AdminKitchenPicker = ({ db, onPick, onSignOut }: Props) => {
           {kitchens.map((kitchen) => (
             <li key={kitchen.id}>
               <button type="button" className="card w-full p-4 text-left transition hover:border-granate" onClick={() => onPick(kitchen.id)}>
-                <span className="block font-bold text-granate">Cuina {kitchen.id.slice(0, 6)}</span>
+                <span className="block font-bold text-granate">
+                  {kitchen.id === ownKitchenId ? "La teva cuina" : `Cuina ${kitchen.id.slice(0, 6)}`}
+                </span>
                 <span className="text-sm text-muted">
                   {kitchen.memberCount} {kitchen.memberCount === 1 ? "membre" : "membres"} · creada el {dateFormat.format(kitchen.createdAt)}
                 </span>
