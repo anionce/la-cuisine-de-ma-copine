@@ -16,6 +16,8 @@ describe("RecipePage", () => {
     expect(screen.getByText("ceba")).toBeInTheDocument()
     expect(await screen.findByText("Nota de veu", { selector: "h2" })).toBeInTheDocument()
     expect(document.querySelector("audio")).toHaveAttribute("src", "data:audio/webm;base64,AA")
+    expect(screen.getByRole("button", { name: "Reprodueix" })).toBeInTheDocument()
+    expect(screen.getByRole("slider", { name: "Posició de la nota de veu" })).toBeInTheDocument()
   })
 
   it("adds the ingredients to the shopping list", async () => {

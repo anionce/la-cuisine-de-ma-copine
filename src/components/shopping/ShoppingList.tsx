@@ -3,7 +3,7 @@ import { BonpreuLink } from "@/components/shopping/BonpreuLink"
 import { AddItemForm } from "@/components/ui/AddItemForm"
 import { EmptyState } from "@/components/ui/EmptyState"
 import { useKitchen } from "@/hooks/useKitchen"
-import { boughtItems, sortShoppingItems } from "@/lib/shopping"
+import { boughtItems, productUrlFor, sortShoppingItems } from "@/lib/shopping"
 import { addShoppingItems, clearBoughtItems, removeShoppingItem, toggleShoppingItem } from "@/lib/shoppingActions"
 import { useKitchenStore } from "@/store/useKitchenStore"
 
@@ -27,12 +27,12 @@ export const ShoppingList = () => {
       {canEdit && (
         <AddItemForm
           label="Afegeix a la llista"
-          placeholder="Llet, pa, ous…"
+          placeholder="Ous, Brie, iogurs…"
           onAdd={(name) => addShoppingItems(repository, [name], shopping)}
         />
       )}
       {items.length === 0 ? (
-        <EmptyState title="La llista és buida">Apunteu aquí el que s'ha de comprar.</EmptyState>
+        <EmptyState title="No ens cal res, visca!" />
       ) : (
         <ul className="card divide-y divide-line">
           {items.map((item) => (
@@ -47,7 +47,7 @@ export const ShoppingList = () => {
                 />
                 <span className={item.done ? "text-muted line-through" : ""}>{item.name}</span>
               </label>
-              <BonpreuLink productName={item.name} />
+              <BonpreuLink productName={item.name} productUrl={productUrlFor(item, pantry)} />
               {canEdit && (
                 <button
                   type="button"

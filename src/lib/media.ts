@@ -1,5 +1,5 @@
-export const MAX_VOICE_NOTE_SECONDS = 180
-export const VOICE_NOTE_BITS_PER_SECOND = 24_000
+export const MAX_VOICE_NOTE_SECONDS = 90
+export const VOICE_NOTE_BITS_PER_SECOND = 48_000
 const MAX_STORED_MEDIA_CHARS = 900_000
 const PHOTO_MAX_SIDE = 900
 const PHOTO_QUALITY = 0.78
@@ -36,3 +36,8 @@ export const photoToDataUrl = async (file: File) => {
   bitmap.close()
   return canvas.toDataURL("image/jpeg", PHOTO_QUALITY)
 }
+
+const FULL_PERCENT = 100
+
+export const progressPercent = (current: number, duration: number) =>
+  Number.isFinite(duration) && duration > 0 ? Math.min(FULL_PERCENT, (current / duration) * FULL_PERCENT) : 0

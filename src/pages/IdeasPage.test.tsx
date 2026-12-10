@@ -7,12 +7,12 @@ import { renderInKitchen } from "@/test/render"
 describe("IdeasPage", () => {
   it("suggests own recipes and house ideas from what is in the fridge", async () => {
     const { user } = await renderInKitchen(<IdeasPage />, { seed: { recipes: [makeRecipe()] } })
-    expect(screen.getByText("Tria alguna cosa i et proposem receptes")).toBeInTheDocument()
+    expect(screen.getByText("Tria alguna cosa i Carmen et recomanarà receptes")).toBeInTheDocument()
 
     await user.type(screen.getByLabelText("Afegeix un ingredient que tens"), "patata{enter}")
 
     const own = screen.getByRole("heading", { name: "Del vostre receptari" }).parentElement as HTMLElement
-    expect(within(own).getByRole("link", { name: "Truita de patates" })).toBeInTheDocument()
+    expect(within(own).getByRole("link", { name: /Truita de patates/ })).toHaveAttribute("href", "/receptes/recipe-1")
     expect(within(own).getByText(/Et falta:/).parentElement).toHaveTextContent("ous, ceba")
     expect(screen.getByRole("heading", { name: "Altres idees" })).toBeInTheDocument()
   })
@@ -53,10 +53,16 @@ describe("IdeasPage", () => {
     expect(screen.getByLabelText("Afegeix un ingredient que tens")).toHaveValue("")
   })
 
+  it("links house ideas to their own page", async () => {
+    const { user } = await renderInKitchen(<IdeasPage />)
+    await user.click(screen.getByRole("button", { name: "Cigrons" }))
+    expect(screen.getByRole("link", { name: /Hummus/ })).toHaveAttribute("href", "/idees/hummus")
+  })
+
   it("lets you remove an ingredient", async () => {
     const { user } = await renderInKitchen(<IdeasPage />)
     await user.type(screen.getByLabelText("Afegeix un ingredient que tens"), "ceba{enter}")
     await user.click(screen.getByRole("button", { name: "Treu ceba" }))
-    expect(screen.getByText("Tria alguna cosa i et proposem receptes")).toBeInTheDocument()
+    expect(screen.getByText("Tria alguna cosa i Carmen et recomanarà receptes")).toBeInTheDocument()
   })
 })

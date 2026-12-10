@@ -1,5 +1,4 @@
 import { useState } from "react"
-import { Link } from "react-router-dom"
 import { X } from "lucide-react"
 import { SuggestionCard } from "@/components/recipes/SuggestionCard"
 import { FridgeInput } from "@/components/ideas/FridgeInput"
@@ -36,7 +35,7 @@ export const IdeasPage = () => {
     <section className="space-y-6">
       <div className="space-y-1">
         <h1 className="text-3xl">Què cuino avui?</h1>
-        <p className="text-muted">Digues què tens i quant de temps, i et donem idees.</p>
+        <p className="text-muted">Si et fa puto pal cuinar, digues què tens i Carmen et donarà idees. També inclou nevera de posguerra.</p>
       </div>
       <div className="card space-y-5 p-4">
         <div className="space-y-2">
@@ -77,7 +76,7 @@ export const IdeasPage = () => {
         />
       </div>
       {!hasCriteria(criteria) ? (
-        <EmptyState title="Tria alguna cosa i et proposem receptes" />
+        <EmptyState title="Tria alguna cosa i Carmen et recomanarà receptes" />
       ) : (
         <>
           <section className="space-y-3">
@@ -88,11 +87,7 @@ export const IdeasPage = () => {
               </p>
             ) : (
               ownIdeas.map((suggestion) => (
-                <SuggestionCard
-                  key={suggestion.item.id}
-                  suggestion={suggestion}
-                  title={<Link to={`/receptes/${suggestion.item.id}`} className="hover:underline">{suggestion.item.title}</Link>}
-                />
+                <SuggestionCard key={suggestion.item.id} suggestion={suggestion} to={`/receptes/${suggestion.item.id}`} />
               ))
             )}
           </section>
@@ -100,7 +95,7 @@ export const IdeasPage = () => {
             <section className="space-y-3">
               <h2 className="text-xl">Altres idees</h2>
               {houseIdeas.map((suggestion) => (
-                <SuggestionCard key={suggestion.item.id} suggestion={suggestion} title={suggestion.item.title} />
+                <SuggestionCard key={suggestion.item.id} suggestion={suggestion} to={`/idees/${suggestion.item.id}`} />
               ))}
             </section>
           )}

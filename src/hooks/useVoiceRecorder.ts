@@ -2,6 +2,12 @@ import { useEffect, useRef, useState } from "react"
 import { MAX_VOICE_NOTE_SECONDS, VOICE_NOTE_BITS_PER_SECOND } from "@/lib/media"
 
 const MIME_CANDIDATES = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"]
+const VOICE_CONSTRAINTS: MediaTrackConstraints = {
+  channelCount: 1,
+  echoCancellation: true,
+  noiseSuppression: true,
+  autoGainControl: true,
+}
 const TICK_MS = 250
 const MS_PER_SECOND = 1000
 
@@ -36,7 +42,7 @@ export const useVoiceRecorder = () => {
   const start = async (onRecorded: (audio: Blob) => void) => {
     setError(null)
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: VOICE_CONSTRAINTS })
       const recorder = new MediaRecorder(stream, {
         mimeType: pickMimeType(),
         audioBitsPerSecond: VOICE_NOTE_BITS_PER_SECOND,

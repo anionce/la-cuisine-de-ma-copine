@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { HOUSE_IDEAS, houseIdeasNotIn } from "@/lib/houseIdeas"
+import { findHouseIdea, HOUSE_IDEAS, houseIdeasNotIn } from "@/lib/houseIdeas"
 
 describe("houseIdeasNotIn", () => {
   it("hides ideas that already exist in the recipe book", () => {
@@ -14,5 +14,27 @@ describe("houseIdeasNotIn", () => {
 
   it("has unique ids", () => {
     expect(new Set(HOUSE_IDEAS.map((idea) => idea.id)).size).toBe(HOUSE_IDEAS.length)
+  })
+})
+
+describe("HOUSE_IDEAS", () => {
+  it("has 28 ideas, each with ingredients and steps", () => {
+    expect(HOUSE_IDEAS).toHaveLength(28)
+    for (const idea of HOUSE_IDEAS) {
+      expect(idea.ingredients.length).toBeGreaterThan(0)
+      expect(idea.steps.length).toBeGreaterThan(2)
+    }
+  })
+
+  it("uses unique ids", () => {
+    expect(new Set(HOUSE_IDEAS.map((idea) => idea.id)).size).toBe(HOUSE_IDEAS.length)
+  })
+})
+
+describe("findHouseIdea", () => {
+  it("finds an idea by id and returns null otherwise", () => {
+    expect(findHouseIdea("hummus")?.title).toBe("Hummus")
+    expect(findHouseIdea("res")).toBeNull()
+    expect(findHouseIdea(undefined)).toBeNull()
   })
 })

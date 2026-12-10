@@ -54,4 +54,19 @@
   .chip {
     @apply rounded-full border border-line bg-paper px-3 py-1.5 text-sm font-semibold text-ink transition hover:border-granate aria-pressed:border-granate aria-pressed:bg-granate aria-pressed:text-paper;
   }
+
+  .audio-range {
+    @apply h-3 w-full cursor-pointer appearance-none rounded-full bg-line;
+    background-image: linear-gradient(var(--color-granate), var(--color-granate));
+    background-size: var(--progress, 0%) 100%;
+    background-repeat: no-repeat;
+  }
+
+  .audio-range::-webkit-slider-thumb {
+    @apply size-5 appearance-none rounded-full border-2 border-paper bg-granate shadow;
+  }
+
+  .audio-range::-moz-range-thumb {
+    @apply size-5 rounded-full border-2 border-paper bg-granate shadow;
+  }
 }

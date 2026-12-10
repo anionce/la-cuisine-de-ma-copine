@@ -1,4 +1,5 @@
 import { Mic } from "lucide-react"
+import { AudioPlayer } from "@/components/recipes/AudioPlayer"
 import { useVoiceNote } from "@/hooks/useVoiceNote"
 
 type Props = {
@@ -16,7 +17,7 @@ export const VoiceNotePlayer = ({ recipeId }: Props) => {
       </h2>
       {loading && <p className="text-sm text-muted">Carregant la nota…</p>}
       {failed && <p className="text-sm text-granate">No s'ha pogut carregar la nota de veu.</p>}
-      {audio && <audio controls src={audio} className="w-full" />}
+      {audio && <AudioPlayer src={audio} />}
     </section>
   )
 }

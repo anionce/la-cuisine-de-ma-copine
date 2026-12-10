@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom"
 import { AuthGate } from "@/components/auth/AuthGate"
 import { AppLayout } from "@/components/layout/AppLayout"
+import { HouseIdeaPage } from "@/pages/HouseIdeaPage"
 import { IdeasPage } from "@/pages/IdeasPage"
 import { RecipeEditorPage } from "@/pages/RecipeEditorPage"
 import { RecipePage } from "@/pages/RecipePage"
@@ -17,6 +18,7 @@ export const App = () => (
           <Route path="receptes/:id" element={<RecipePage />} />
           <Route path="receptes/:id/edita" element={<RecipeEditorPage />} />
           <Route path="idees" element={<IdeasPage />} />
+          <Route path="idees/:id" element={<HouseIdeaPage />} />
           <Route path="compra" element={<ShoppingPage />} />
           <Route path="*" element={<RecipesPage />} />
         </Route>

@@ -1,5 +1,5 @@
 import { normalizeText } from "@/lib/text"
-import type { ShoppingItem } from "@/lib/types"
+import type { PantryItem, ShoppingItem } from "@/lib/types"
 
 const BONPREU_SEARCH_URL = "https://www.compraonline.bonpreuesclat.cat/search"
 
@@ -12,6 +12,12 @@ export const sortShoppingItems = (items: ShoppingItem[]) =>
 export const isPendingOnList = (items: ShoppingItem[], name: string) => {
   const key = normalizeText(name)
   return items.some((item) => !item.done && normalizeText(item.name) === key)
+}
+
+export const productUrlFor = (item: ShoppingItem, pantry: PantryItem[]) => {
+  const key = normalizeText(item.name)
+  const match = pantry.find((entry) => entry.id === item.pantryId) ?? pantry.find((entry) => normalizeText(entry.name) === key)
+  return match?.productUrl ?? null
 }
 
 export const boughtItems = (items: ShoppingItem[]) => items.filter((item) => item.done)

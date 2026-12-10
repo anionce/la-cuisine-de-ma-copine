@@ -24,6 +24,7 @@ export type PantryItem = {
   id: string
   name: string
   runningLow: boolean
+  productUrl?: string | null
 }
 
 export type ShoppingItem = {

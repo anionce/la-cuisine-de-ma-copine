@@ -4,15 +4,17 @@ A small shared cookbook and shopping list for two (or a few) people who cook tog
 
 ## Features
 
-- **Shared recipe book**: title, photo, ingredients, written steps and an optional voice note (up to 3 minutes) explaining the recipe.
+- **Shared recipe book**: title, photo, ingredients, written steps and an optional voice note (up to 90 seconds) explaining the recipe.
 - **External recipes and favourites**: a recipe can just be a link to a page found online, and any recipe can be marked as a favourite and filtered on its own.
-- **"Què cuino avui?" ideas**: pick the ingredients you have, how much time you have and a main ingredient (pasta, rice, lentils…). It ranks your own recipes by how few ingredients you are missing and adds a handful of built-in ideas.
-- **Shared shopping list**: everyone in the kitchen sees the same list in real time. Each item links to a product search on the Bonpreu online shop.
-- **Usual products**: keep a list of the things you always buy and tap "S'acaba" when one runs low to send it to the shopping list. Ticking it off on the list marks it as restocked.
+- **"Què cuino avui?" ideas**: pick the ingredients you have, how much time you have and a main ingredient (pasta, rice, lentils…). It suggests ingredients as you type, ranks your own recipes by how few ingredients you are missing and adds built-in ideas, each with its own steps.
+- **Shared shopping list**: everyone in the kitchen sees the same list in real time. Each item links to the Bonpreu online shop: to the exact product when one is saved, otherwise to a search.
+- **Usual products**: keep a list of the things you always buy and tap "S'acaba" when one runs low to send it to the shopping list. Ticking it off on the list marks it as restocked, and each usual product can keep a link to its exact Bonpreu product.
 - **Kitchens and invites**: sign in with Google, create a kitchen and share its invite code; whoever enters the code joins the same kitchen.
-- **Read-only admin**: a user whose uid has a document in the `admins` collection can list every kitchen and browse it without being able to change anything. Admin documents are created by hand in the Firebase console; the app never writes them.
+- **Read-only admin**: a user whose uid has a document in the `admins` collection can list every kitchen and browse it without being able to change anything. An admin who also belongs to a kitchen can switch between it and the others. Admin documents are created by hand in the Firebase console; the app never writes them.
 
-Bonpreu has no public API, so the app keeps its own list and only links out to their search page.
+Bonpreu has no public API, so the app keeps its own list and only links out to their shop.
+
+The app can be added to a phone's home screen: it ships a web manifest and a home screen icon.
 
 ## Stack
 

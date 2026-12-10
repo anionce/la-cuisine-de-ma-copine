@@ -36,6 +36,9 @@ export const addPantryItem = (repository: KitchenRepository, name: string) =>
 export const removePantryItem = (repository: KitchenRepository, item: PantryItem) =>
   repository.remove("pantry", item.id)
 
+export const setProductUrl = (repository: KitchenRepository, item: PantryItem, productUrl: string | null) =>
+  repository.save("pantry", { ...item, productUrl })
+
 export const markRunningLow = async (repository: KitchenRepository, item: PantryItem, shopping: ShoppingItem[]) => {
   await repository.save("pantry", { ...item, runningLow: true })
   if (!isPendingOnList(shopping, item.name)) await repository.save("shopping", newShoppingItem(item.name, item.id))

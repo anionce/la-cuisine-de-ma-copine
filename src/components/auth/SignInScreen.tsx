@@ -25,7 +25,7 @@ export const SignInScreen = ({ onSignIn }: Props) => {
     <FullScreenMessage>
       <div className="space-y-2">
         <h1 className="text-3xl">La cuisine de ma copine</h1>
-        <p className="text-muted">El receptari i la llista de la compra que compartiu.</p>
+        <p className="text-muted">Clara i Carmen construeixen una cuina en comú.</p>
       </div>
       <button type="button" className="btn-primary" onClick={handleSignIn} disabled={busy}>
         Entra amb Google

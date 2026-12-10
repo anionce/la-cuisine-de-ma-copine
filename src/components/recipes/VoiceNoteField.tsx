@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { Mic, Square, Trash2 } from "lucide-react"
+import { AudioPlayer } from "@/components/recipes/AudioPlayer"
 import { useVoiceNote } from "@/hooks/useVoiceNote"
 import { isVoiceRecordingSupported, useVoiceRecorder } from "@/hooks/useVoiceRecorder"
 import { blobToDataUrl, fitsInStorage, formatDuration, MAX_VOICE_NOTE_SECONDS } from "@/lib/media"
@@ -48,7 +49,9 @@ export const VoiceNoteField = ({ recipeId, hasSavedNote, change, onChange }: Pro
     if (audio) {
       return (
         <div className="flex items-center gap-2">
-          <audio controls src={audio} className="h-10 min-w-0 flex-1" />
+          <div className="min-w-0 flex-1">
+            <AudioPlayer src={audio} />
+          </div>
           <button type="button" className="btn-icon" aria-label="Esborra la nota de veu" onClick={() => onChange({ kind: "remove" })}>
             <Trash2 className="size-4" />
           </button>
@@ -69,7 +72,7 @@ export const VoiceNoteField = ({ recipeId, hasSavedNote, change, onChange }: Pro
   return (
     <fieldset>
       <legend className="field-label">Nota de veu</legend>
-      <p className="mb-2 text-xs text-muted">Explica-la com si l'estiguessis cuinant. Màxim 3 minuts.</p>
+      <p className="mb-2 text-xs text-muted">Explica-la com si l'estiguessis cuinant. Màxim un minut i mig.</p>
       {renderControls()}
       {(error ?? recorder.error) && (
         <p role="alert" className="mt-1 text-sm text-granate">
