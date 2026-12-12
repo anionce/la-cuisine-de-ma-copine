@@ -16,8 +16,6 @@ const SECTIONS: Section[] = [
   { to: "/idees", label: "Idees", icon: Brain },
 ]
 
-const NETLIFY_BADGE_CLEARANCE = "pb-[calc(max(env(safe-area-inset-bottom),0.75rem)+3.25rem)]"
-
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
   `flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-2 text-xs font-bold transition ${
     isActive ? "bg-cream text-granate" : "text-muted hover:text-granate"
@@ -33,7 +31,7 @@ export const AppLayout = () => {
   }, [pathname])
 
   return (
-    <div className="mx-auto min-h-dvh max-w-2xl pb-44">
+    <div className="mx-auto min-h-dvh max-w-2xl pb-28">
       <header className="flex items-center justify-between px-4 pb-2 pt-5">
         <Link to="/" className="flex items-center gap-2">
           <Bird className="w-10" />
@@ -63,7 +61,7 @@ export const AppLayout = () => {
       </main>
       <nav
         aria-label="Seccions"
-        className={`fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 px-4 pt-2 backdrop-blur ${NETLIFY_BADGE_CLEARANCE}`}
+        className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-paper/95 px-4 pb-[max(env(safe-area-inset-bottom),0.75rem)] pt-2 backdrop-blur"
       >
         <div className="mx-auto flex max-w-2xl gap-2">
           {SECTIONS.map(({ to, label, icon: Icon }) => (
