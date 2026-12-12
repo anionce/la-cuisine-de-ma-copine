@@ -29,6 +29,7 @@ The app can be added to a phone's home screen: it ships a web manifest and a hom
 ```
 src/
   components/   UI pieces grouped by area (auth, layout, recipes, shopping, ui, decor)
+  demo/         Sample data for the public demo
   hooks/        React hooks: auth, kitchen context, data sync, voice recording
   lib/          Pure logic and data access (suggestions, text matching, forms, repositories)
   pages/        One component per route
@@ -58,12 +59,18 @@ To share data between devices:
 
 The project includes a `netlify.toml` for deploying on Netlify as a single-page app.
 
+## Public demo
+
+`npm run build:demo` builds the app without Firebase or login and fills the browser storage with sample recipes, pantry items and a shopping list. On Netlify, set `BUILD_SCRIPT=build:demo` on the demo site.
+
 ## Scripts
 
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Start the dev server |
 | `npm run build` | Typecheck and build for production |
+| `npm run dev:demo` | Start the dev server with sample data |
+| `npm run build:demo` | Build the public demo |
 | `npm run preview` | Serve the production build |
 | `npm run typecheck` | Run the TypeScript compiler |
 | `npm run lint` | Run oxlint |

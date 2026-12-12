@@ -8,6 +8,8 @@ import { useKitchenStore } from "@/store/useKitchenStore"
 
 type Section = { to: string; label: string; icon: LucideIcon }
 
+const IS_DEMO = import.meta.env.MODE === "demo"
+
 const SECTIONS: Section[] = [
   { to: "/compra", label: "Compra", icon: ShoppingBasket },
   { to: "/", label: "Receptes", icon: BookHeart },
@@ -41,6 +43,11 @@ export const AppLayout = () => {
         </Link>
         <InviteMenu />
       </header>
+      {IS_DEMO && (
+        <p className="mx-4 mb-2 rounded-2xl bg-paper px-4 py-2 text-center text-sm font-semibold text-sage">
+          Demo amb receptes d'exemple: els canvis només es guarden en aquest navegador
+        </p>
+      )}
       {!canEdit && (
         <p className="mx-4 mb-2 rounded-2xl bg-paper px-4 py-2 text-center text-sm font-semibold text-sage">
           Mode lectura: estàs mirant aquesta cuina com a administradora
